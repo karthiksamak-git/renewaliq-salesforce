@@ -1,23 +1,18 @@
-# RenewalIQ — Customer Health & Renewal Command Center
+<picture><img src=".github/cover.svg" width="100%" alt="RenewalIQ"></picture>
 
-[![CI](https://github.com/karthiksamak-git/renewaliq-salesforce/actions/workflows/ci.yml/badge.svg)](https://github.com/karthiksamak-git/renewaliq-salesforce/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**RenewalIQ** helps a customer success manager decide which account to call next. The Salesforce app scores account health from 0 to 100, shows which signals changed the score and creates follow-up tasks when renewal risk rises.
 
-A Salesforce application for the customer-success team of an Indian B2B SaaS company.
-It scores every customer account's health from 0 to 100, explains the number, predicts
-churn risk, and turns a worsening account into a task and a renewal opportunity before
-the renewal conversation happens — instead of after it.
+[Quick start](#quick-start) · [Screenshots](#screenshots) · [Architecture](#architecture) · [API](docs/API.md) · [Test strategy](#test-strategy) · [Security](docs/SECURITY.md)
 
-**Built on:** Salesforce DX (source format, API 62.0) · Apex (trigger handler, selector
-and service layers) · Custom Metadata driven scoring rules · Lightning Web Components
-with Jest tests · Queueable / Batch / Schedulable async · Platform Events · Flow ·
-a Groq LLM callout behind a Named Credential · a REST endpoint for inbound signals.
+## Follow one account
 
-> **Every account, signal and rupee amount on this page is synthetic demo data.** The
-> companies are invented. There are no real customers, no real contracts and no personal
-> data in this repository. All money is in Indian rupees (INR).
+1. Open the command center and pick a customer whose health score is falling.
+2. Inspect the signals behind the score. Compare a support escalation with a drop in product use.
+3. Follow the resulting task and renewal opportunity to see what the account owner needs to do next.
 
----
+Apex and custom metadata handle scoring. Lightning Web Components display the results. Platform events, Flow and asynchronous jobs coordinate updates. The optional Groq integration provides an account summary.
+
+> The demo uses fictional customers and synthetic account activity. All monetary amounts are in INR.
 
 ## The problem
 
@@ -31,7 +26,7 @@ customer has already shortlisted a competitor.
 The cost is not "bad customer experience". It is ARR: in this demo book, ₹6.43 crore of
 the ₹23.64 crore under management sits on accounts that are At Risk or Critical.
 
-## What it does, and why a CS team would pay for it
+## Customer success workflows
 
 | Business outcome                            | How RenewalIQ does it                                                                                                                                                |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -289,7 +284,7 @@ book can be reset without touching anything else.
 - **A fresh Developer Edition ships sample Accounts.** They have no RenewalIQ fields set
   and are not part of the demo book; only the accounts the seed script creates are scored.
 
-## Test strategy, and the evidence for it
+## Test strategy
 
 The strategy is "test the thing that would break in production, in the shape it breaks
 in". Concretely:
@@ -332,7 +327,7 @@ Measured on 19 November 2026 against `RenewalIQ` (org `00Dg800000A02p2EAB`):
 CI runs the same suite in a fresh scratch org on every push, then runs PMD, then deletes
 the org. See `docs/CI.md`.
 
-## Security model, in one page
+## Security model
 
 Built as if a stolen session token were the threat, not as if the user were trusted.
 
